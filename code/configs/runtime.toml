@@ -1,0 +1,4 @@
+# Used when the command or experiment does not explicitly set these values.
+[processing]
+memory_limit = "8GB"
+threads = 8

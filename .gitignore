@@ -1,0 +1,33 @@
+# Local datasets, caches, experiment outputs and portfolio records.
+# Keep directory placeholders so the layout survives cloning.
+/data/**
+!/data/**/
+!/data/**/.gitkeep
+
+# Credentials and machine-specific environment settings.
+.env
+.env.*
+!.env.example
+
+# Python environments, generated files and tool caches.
+.venv/
+venv/
+venv-linux/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+.ipynb_checkpoints/
+*.log
+
+# Editor and operating-system files.
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

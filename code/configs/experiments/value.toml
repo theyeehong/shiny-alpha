@@ -1,0 +1,23 @@
+[backtest]
+strategy = "value"
+universe = "sp500"
+allocation = "equal_weight"
+macro_regime = "ridge"
+start = 2000-01-01
+end = 2026-12-01
+initial_capital = 20000
+benchmark = "SPY"
+rebalance = "quarterly"
+value_max_filing_age_days = 180
+holdings = 5
+max_weight = 1.0
+cash_reserve = 0.02
+liquidity_sessions = 20
+volatility_sessions = 63
+min_price = 5
+min_average_dollar_volume = 5000000
+category_terms = ["Domestic Common Stock"]
+slippage_bps = 10
+dividend_withholding = 0.30
+dividend_basis = "auto"
+fee_config = "configs/brokers/moomoo_malaysia.toml"

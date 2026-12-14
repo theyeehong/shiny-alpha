@@ -1,0 +1,21 @@
+[backtest]
+strategy = "reversal"
+universe = "sp500"
+allocation = "equal_weight"
+start = 2000-01-01
+end = 2025-12-31
+initial_capital = 5000
+benchmark = "SPY"
+rebalance = "weekly"
+reversal_lookback_sessions = 5
+holdings = 5
+max_weight = 0.25
+cash_reserve = 0.02
+liquidity_sessions = 20
+volatility_sessions = 63
+min_price = 5
+min_average_dollar_volume = 5000000
+category_terms = ["Domestic Common Stock"]
+slippage_bps = 10
+dividend_withholding = 0.30
+fee_config = "configs/brokers/moomoo_malaysia.toml"

@@ -1,0 +1,84 @@
+# Reviewed action aliases, listing-unit splits and adjusted closes.
+# Applied by permanent identity/date; existing matching source splits take precedence.
+# Backtest views apply the reviewed corrections over immutable Parquet.
+version = 1
+provider = "sharadar_direct"
+
+[[adjusted_close_corrections]]
+security_id = "196511" # AXON
+date = 2025-06-18
+source_closeadj = 770.735
+verified_close = 770.79
+reason = "Sharadar's raw and split-adjusted closes both equal 770.79, and its adjusted close matches those fields on both adjacent trading sessions. No nearby distribution is recorded, and Axon's 2025 Form 10-K states it has never declared or paid cash dividends. The isolated 770.735 adjusted close is corrected to the recorded 770.79 close."
+evidence = ["https://www.sec.gov/Archives/edgar/data/1069183/000162828026011360/axon-20251231.htm"]
+
+[[adjusted_close_corrections]]
+security_id = "111068" # BALY
+date = 2025-06-18
+source_closeadj = 10.04
+verified_close = 10.08
+reason = "Sharadar gives 10.08 for both raw and split-adjusted closes. Its fully adjusted close differs only on June 18 and matches those fields on the prior and next trading sessions. Sharadar lists no nearby distribution and Bally's June 2025 Form 10-Q confirms no cash dividend for the quarter. Correct the isolated 10.04 adjusted close to the recorded 10.08 close."
+evidence = ["https://www.sec.gov/Archives/edgar/data/1747079/000174707925000116/baly-20250630.htm"]
+
+[[adjusted_close_corrections]]
+security_id = "642267" # CEP on this date, carried as XXI in the snapshot
+date = 2025-06-03
+source_closeadj = 46.90
+verified_close = 46.96
+reason = "Sharadar raw and split-adjusted closes are both 46.96 on June 3. The isolated 46.90 adjusted close reverses on June 4 with no nearby source distribution. Cantor's June quarterly filing shows no shareholder distribution in the period. The published CEP historical row corroborates the 46.96 close."
+evidence = ["https://www.sec.gov/Archives/edgar/data/1865602/000121390025075790/ea0251408-10q_cantor.htm", "https://www.quiverquant.com/stock/CEP/historical-prices/"]
+
+[[action_aliases]]
+security_id = "124179"
+source_ticker = "MERC"
+issuer_name = "MERCER INTERNATIONAL INC"
+reason = "The supplied Sharadar prices and SEP identity use MERCQ, while the corporate-action rows still use the issuer's historical ticker MERC."
+evidence = ["https://www.sec.gov/Archives/edgar/data/1333274/000095017023003075/merc-20221231.htm", "https://mercerint.com/news/mercer-international-inc-reports-third-quarter-and-nine-months-2022-results-and-announces-quarterly-cash-dividend-of-0-075/"]
+
+[[missing_splits]]
+security_id = "121723"
+ticker = "PCRFY"
+date = 2000-12-11
+ratio = 10.0
+reason = "Issuer 2001 Form 20-F states a 10:1 ADS ratio change effective 2000-12-11, with one ADS thereafter representing one common share. Reviewed listing-unit split, not an inferred dividend."
+evidence = ["https://www.sec.gov/Archives/edgar/data/63271/000095012301504888/y51489e20-f.htm"]
+
+[[missing_splits]]
+security_id = "115334"
+ticker = "YI"
+date = 2025-01-24
+ratio = 0.1
+reason = "Nasdaq and the depositary confirm one new ADS for ten old ADSs effective before trading on 2025-01-24. Fractional shares remain subject to the simulator's documented research policy."
+evidence = ["https://www.nasdaqtrader.com/TraderNews.aspx?id=ECA2025-22", "https://www.adrbny.com/content/dam/adr/documents/corporate-actions-dr/files/AD2000098.pdf"]
+
+[[missing_splits]]
+security_id = "196097"
+ticker = "SONN1"
+date = 2017-05-19
+ratio = 0.1
+reason = "Nasdaq confirmed the 1-for-10 reverse split for Chanticleer common stock, part of the SONN1 price history."
+evidence = ["https://www.nasdaqtrader.com/TraderNews.aspx?id=ETA2017-111"]
+
+[[missing_splits]]
+security_id = "196097"
+ticker = "SONN1"
+date = 2022-09-19
+ratio = 0.07142857142857143
+reason = "Sonnet announced a 1-for-14 reverse split effective for trading on September 19."
+evidence = ["https://www.sec.gov/Archives/edgar/data/1106838/000149315222026021/ex99-1.htm"]
+
+[[missing_splits]]
+security_id = "196097"
+ticker = "SONN1"
+date = 2023-09-01
+ratio = 0.045454545454545456
+reason = "Sonnet announced a 1-for-22 reverse split effective for trading on September 1."
+evidence = ["https://www.sec.gov/Archives/edgar/data/1106838/000149315223031072/ex99-1.htm"]
+
+[[missing_splits]]
+security_id = "196097"
+ticker = "SONN1"
+date = 2024-09-30
+ratio = 0.125
+reason = "Nasdaq confirmed the 1-for-8 reverse split effective for trading on September 30."
+evidence = ["https://www.nasdaqtrader.com/TraderNews.aspx?id=ECA2024-455"]

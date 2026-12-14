@@ -1,0 +1,127 @@
+version = 1
+provider = "sharadar_direct"
+
+[[settlements]]
+security_id = "110421" # Sprint PCS Series 1 tracking stock (PCS1)
+date = 2004-04-22 # Last NYSE trading session; conversion before April 23 open
+complete = true
+timing = "after_last_trade"
+reason = "Sprint recombined its tracking stocks at 12:01 a.m. CDT on April 23, 2004. Each PCS Series 1 share converted into 0.50 Sprint FON Series 1 shares. Sharadar links the historical FON listing to S2 (permanent ID 199250). Fractional entitlements follow the simulator's existing stock receipt convention; broker cash in lieu is not modeled."
+evidence = ["https://www.sec.gov/Archives/edgar/data/101830/000119312504031699/dex99.htm", "https://www.sec.gov/Archives/edgar/data/101830/000010183004000259/spr10q_1q04.txt", "https://www.sec.gov/Archives/edgar/data/101830/000119312505051155/ds4.htm"]
+source_markers = [{action="delisted"}, {action="relation",contraticker="S2"}, {action="tickerchangefrom",contraticker="PCS"}, {action="tickerchangeto",contraticker="PCS1"}]
+receipts = [{action="acquisitionstock",value=0.5,contraticker="S2"}]
+
+[[settlements]]
+security_id = "633435" # Liberty Ventures Series A (LVNTA)
+date = 2018-03-09 # Last regular session and 4:01 p.m. ET redemption
+complete = true
+timing = "after_last_trade"
+reason = "Liberty Interactive redeemed each LVNTA share for one GCI Liberty Class A common share after the March 9 close. Nasdaq began regular GLIBA trading on March 12. The historical GCI Liberty listing is GLIBA1 in Sharadar."
+evidence = ["https://www.sec.gov/Archives/edgar/data/1099636/000110465918017988/a18-8364_6sc13da.htm", "https://www.nasdaqtrader.com/TraderNews.aspx?id=ECA2018-36"]
+source_markers = [{action="delisted"}, {action="relation",contraticker="QVCAQ"}]
+receipts = [{action="acquisitionstock",value=1,contraticker="GLIBA1"}]
+
+[[settlements]]
+security_id = "199710" # Forest Laboratories (FRX1)
+date = 2014-06-30 # Final NYSE session; merger effective before July 1 trading
+complete = true
+timing = "after_last_trade"
+reason = "Forest holders without a valid election received the standard package of USD 26.04 plus 0.3306 Actavis ordinary shares per Forest share. Historical Actavis is carried as AGN (permanent ID 191420) in Sharadar. The displayed USD 86.81 is the separate cash election. Fractional Actavis entitlements use the simulator's existing fractional-share convention instead of actual cash in lieu."
+evidence = ["https://www.sec.gov/Archives/edgar/data/38074/000119312514259565/d749194d8k.htm", "https://www.sec.gov/Archives/edgar/data/1578845/000119312514253429/d751074d425.htm"]
+source_legs = [{action="acquisitionelectcash",value=86.81,contraticker="AGN"}]
+source_markers = [{action="acquisitionby",value=26986.8,contraticker="AGN"}, {action="delisted",value=26986.8}, {action="tickerchangefrom",contraticker="FRX"}, {action="tickerchangeto",contraticker="FRX1"}]
+receipts = [{action="acquisitioncash",value=26.04}, {action="acquisitionstock",value=0.3306,contraticker="AGN"}]
+
+[[settlements]]
+security_id = "194450" # Legacy Primo Water (PRMW1)
+date = 2020-03-02 # Sharadar terminal date; process before the March 3 open
+complete = true
+timing = "after_last_trade"
+reason = "Under merger agreement section 2.7(e), legacy Primo shares without a valid election received USD 5.04 and 0.6549 Cott common shares per share. Sharadar carries the historical Cott listing as PRMB (permanent ID 197824). The USD 14.00 source row is the separate cash election. The simulator retains fractional share entitlements."
+evidence = ["https://www.sec.gov/Archives/edgar/data/884713/000119312520040656/d868352d424b3.htm", "https://www.sec.gov/Archives/edgar/data/1365101/000119312520058174/d878483dex99a5k.htm"]
+source_legs = [{action="acquisitionelectcash",value=14,contraticker="PRMB"}]
+source_markers = [{action="acquisitionby",value=339,contraticker="PRMB"}, {action="delisted",value=339}, {action="tickerchangefrom",contraticker="PRMW"}, {action="tickerchangeto",contraticker="PRMW1"}]
+receipts = [{action="acquisitioncash",value=5.04}, {action="acquisitionstock",value=0.6549,contraticker="PRMB"}]
+
+# Final allocations for a passive holder making no valid election. Offered
+# alternatives are not added. March 20 is the filed effective date, not an
+# assumed last-trade date. New/changed source legs require another review.
+[[settlements]]
+security_id = "194984" # TFCF, Class B
+date = 2019-03-20
+complete = true
+reason = "Disney filed that stock electors and holders making no valid election received 0.4517 Disney shares per Fox share. Uses the passive no-election holder route. Cash-elector final mixed allocation is a different route and is not added."
+evidence = ["https://www.sec.gov/Archives/edgar/data/1001039/000095015719000307/form8k.htm"]
+source_legs = [{action="acquisitionelectcashusd",value=51.572626,contraticker="DIS"}, {action="acquisitionelectcommon",value=0.4517,contraticker="DIS"}]
+receipts = [{action="acquisitionstock",value=0.4517,contraticker="DIS"}]
+
+[[settlements]]
+security_id = "199776" # DowDuPont / DuPont (DD)
+date = 2019-06-03 # First regular-way session after the June 1 legal events
+complete = true
+sequence = "spinoff_before_split"
+reason = "The June 1 Corteva distribution granted one CTVA share per three pre-split DowDuPont shares. The 1-for-3 DD reverse split followed immediately. Keep the Sharadar valuation for price reconciliation and use the filed share ratios in the June 3 opening sequence."
+evidence = ["https://www.sec.gov/Archives/edgar/data/1666700/000166670019000065/dupont2q1963019.htm", "https://www.sec.gov/Archives/edgar/data/1755672/000175567219000014/corteva-630201910xquse.htm"]
+source_legs = [{action="spinoff",value=0.333333,contraticker="CTVA"}, {action="spinoffdividend",value=79.62008,contraticker="CTVA"}, {action="split",value=0.33333}]
+receipts = [{action="spinoff",value=0.3333333333333333,contraticker="CTVA"}, {action="spinoffdividend",value=79.62008,contraticker="CTVA"}, {action="split",value=0.3333333333333333}]
+
+[[settlements]]
+security_id = "119498" # TFCFA, Class A
+date = 2019-03-20
+complete = true
+reason = "Disney filed that stock electors and holders making no valid election received 0.4517 Disney shares per Fox share. Uses the passive no-election holder route. Cash-elector final mixed allocation is a different route and is not added."
+evidence = ["https://www.sec.gov/Archives/edgar/data/1001039/000095015719000307/form8k.htm"]
+source_legs = [{action="acquisitionelectcashusd",value=51.572626,contraticker="DIS"}, {action="acquisitionelectcommon",value=0.4517,contraticker="DIS"}]
+receipts = [{action="acquisitionstock",value=0.4517,contraticker="DIS"}]
+
+[[settlements]]
+security_id = "641018" # Blue Owl Capital Corporation III (OBDE)
+date = 2025-01-10
+complete = true
+timing = "after_last_trade"
+reason = "The January 13 effective merger converted each OBDE share to 0.9779 OBDC common shares. NYSE trading halted before the January 13 open."
+evidence = ["https://www.sec.gov/Archives/edgar/data/1807427/000162828025001248/obde-20250113.htm"]
+source_legs = [{action="acquisitionelectstock",value=0.9779,contraticker="OBDC"}]
+source_markers = [{action="acquisitionby",value=1744.3,contraticker="OBDC"}, {action="delisted",value=1744.3}]
+receipts = [{action="acquisitionstock",value=0.9779,contraticker="OBDC"}]
+
+[[settlements]]
+security_id = "198153" # Evans Bancorp (EVBN)
+date = 2025-05-02
+complete = true
+timing = "after_last_trade"
+reason = "The merger became effective after the May 2 close. Each EVBN share was converted into 0.91 NBTB shares."
+evidence = ["https://www.sec.gov/Archives/edgar/data/842518/000114036125017352/ef20048455_8k.htm", "https://www.sec.gov/Archives/edgar/data/842518/000114331325000023/ruleprovisionnotice.htm"]
+source_legs = [{action="acquisitionelectstock",value=0.91,contraticker="NBTB"}]
+source_markers = [{action="acquisitionby",value=220.1,contraticker="NBTB"}, {action="delisted",value=220.1}]
+receipts = [{action="acquisitionstock",value=0.91,contraticker="NBTB"}]
+
+[[settlements]]
+security_id = "198924" # Pre-merger Star Equity Holdings common (STRR1)
+date = 2025-08-22
+complete = true
+reason = "The merger became effective before trading August 22. Each old Star common share was converted into 0.23 shares of Hudson Global common. The recipient, Sharadar identity 195464, appears under successor ticker STRR."
+evidence = ["https://www.sec.gov/Archives/edgar/data/1210708/000119312525185799/d931756d8k.htm", "https://www.nasdaqtrader.com/TraderNews.aspx?id=ECA2025-434"]
+source_legs = [{action="acquisitionelectstock",value=0.23,contraticker="STRR"}]
+receipts = [{action="acquisitionstock",value=0.23,contraticker="STRR"}]
+
+[[settlements]]
+security_id = "177862" # Sears, Roebuck and Co. (S1)
+date = 2005-03-24 # Final trading session; process before the March 28 open
+complete = true
+timing = "after_last_trade"
+reason = "The exchange agent confirmed that Sears holders making no valid election received USD 50 per share. The model uses that passive holder route. Proration applied to stock elections."
+evidence = ["https://www.sec.gov/Archives/edgar/data/1310067/000095012305003833/y07301aexv99w1.htm", "https://www.sec.gov/Archives/edgar/data/1310067/000095012305003833/y07301aexv99w2.htm"]
+source_legs = [{action="acquisitionelectcash",value=50,contraticker="SHLDQ"}]
+source_markers = [{action="acquisitionby",value=10890.6,contraticker="SHLDQ"}, {action="delisted",value=10890.6}, {action="tickerchangefrom",contraticker="S"}, {action="tickerchangeto",contraticker="S1"}]
+receipts = [{action="acquisitioncash",value=50}]
+
+[[settlements]]
+security_id = "194725" # Leidos Holdings (LDOS, formerly SAIC Inc.)
+date = 2013-09-30 # First regular trading session after the September 27 distribution
+complete = true
+sequence = "spinoff_before_split"
+reason = "The September 27 distribution granted one New SAIC share per seven pre-split Leidos shares. Leidos immediately completed a 1-for-4 reverse split. Sharadar's 4-for-7 spinoff ratio is on the post-split basis. Use the filed ratio for the pre-split position and retain the source valuation for the ex-distribution price check. The simulator carries fractional entitlements as shares."
+evidence = ["https://www.sec.gov/Archives/edgar/data/1336920/000133692015000010/ldos-1302015x10k.htm", "https://www.sec.gov/Archives/edgar/data/1571123/000119312513399793/d582052d10q.htm", "https://www.sec.gov/Archives/edgar/data/1571123/000119312513361420/d491894dex991.htm"]
+source_legs = [{action="spinoff",value=0.571428571,contraticker="SAIC"}, {action="spinoffdividend",value=21.35488,contraticker="SAIC"}, {action="split",value=0.25}]
+receipts = [{action="spinoff",value=0.14285714285714285,contraticker="SAIC"}, {action="spinoffdividend",value=21.35488,contraticker="SAIC"}, {action="split",value=0.25}]

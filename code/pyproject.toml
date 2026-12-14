@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shiny-alpha"
+version = "0.1.0"
+description = "Local-first quantitative equity research"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+research = ["duckdb==2.0.0"]
+reports = ["reportlab>=4,<5"]
+dashboard = ["streamlit>=1.49,<2", "plotly>=6,<8", "psutil>=5.9,<8"]
+indicators = ["numpy>=1.24,<3", "numba>=0.61,<1"]
+indicator-cuda = ["numpy>=1.24,<2.5", "numba>=0.61,<1", "numba-cuda[cu12]>=0.20,<1"]
+
+[project.scripts]
+shiny-alpha = "shiny_alpha.interfaces.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

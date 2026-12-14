@@ -1,0 +1,12 @@
+[macro]
+macro_horizon_months = 3
+macro_window_months = 120
+macro_percentile = 0.65
+
+# Fed funds monthly level. Order is [p, d, q].
+macro_arima_rate_order = [1, 1, 1]
+macro_arima_rate_window_months = 120
+
+# Year-over-year headline CPI inflation.
+macro_arima_inflation_order = [1, 0, 0]
+macro_arima_inflation_window_months = 240

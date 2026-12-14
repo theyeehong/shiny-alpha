@@ -1,0 +1,24 @@
+[backtest]
+strategy = "overnight"
+rebalance = "daily"
+universe = "funds"
+allocation = "equal_weight"
+tickers = ["SOXL"]
+start = 2010-03-11
+end = 2026-11-16
+initial_capital = 5000
+sizing_mode = "compound"
+daily_budget = 1000
+# CLI runs both sizing methods by default. initial_capital anchors the compound
+# run; fixed_notional starts with daily_budget and records later funding resets.
+benchmark = "SPY"
+holdings = 1
+max_weight = 1.0
+cash_reserve = 0.0
+slippage_bps = 10
+dividend_withholding = 0.30
+dividend_basis = "auto"
+fee_config = "configs/brokers/moomoo_malaysia.toml"
+# Maximum affordable whole shares at the final close including modeled fees
+# and slippage. Intentionally idealized, not a pre-close MOC sizing simulation.
+# Exits every next session open; morning proceeds are reused at that close.

@@ -1,0 +1,178 @@
+version = 1
+
+# Sears kept trading. Use the December 13 open before regular-way and
+# ex-distribution markets were expected to diverge December 14.
+[[notices]]
+security_id = "194967" # SHLDQ, historically SHLD
+kind = "spinoff"
+published_at = 2011-12-12
+last_exchange_session = 2011-12-13 # Last eligible exit under this policy, not a delisting
+resume_on = 2012-01-03
+source = "https://www.searsholdings.com/press-releases/pr/424"
+exchange_session_source = "https://www.sec.gov/Archives/edgar/data/896842/000119312512498617/d427483d10q.htm"
+
+# Pivotal Acquisition Corp. (NYSE: PVT), carried as KLDI in Sharadar.
+[[notices]]
+security_id = "111110"
+published_at = 2019-12-17T08:30:00-05:00
+last_exchange_session = 2019-12-18
+source = "https://www.nasdaq.com/press-release/pivotal-acquisition-corp.-announces-additional-backstop-commitments-2019-12-17"
+exchange_session_source = "https://www.sec.gov/Archives/edgar/data/1752474/000119312519323579/d854688d8k.htm"
+
+# Veradigm's OTC notice was public in EDGAR before its final Nasdaq open.
+[[notices]]
+security_id = "195957" # MDRX
+published_at = 2024-02-28T07:07:57-05:00
+last_exchange_session = 2024-02-28
+allow_same_day_open = true
+source = "https://www.sec.gov/Archives/edgar/data/1124804/000119312524049131/d773269d8k.htm"
+exchange_session_source = "https://www.sec.gov/Archives/edgar/data/1124804/000135445724000297/mdrxdelistreason.txt"
+
+# Soaring Eagle's shareholder-approval announcement scheduled the closing.
+# The OCC notice dated September 16 gives September 17 as the unit separation date.
+[[notices]]
+security_id = "634826" # SRNGU
+kind = "unit_retirement"
+published_at = 2021-09-14
+last_exchange_session = 2021-09-16
+source = "https://www.sec.gov/Archives/edgar/data/1830214/000119312521272404/d213862dex991.htm"
+exchange_session_source = "https://infomemo.theocc.com/infomemos?number=49266"
+
+# AirGate and Alamosa announced the election deadline on February 7.
+# Sharadar's final AirGate trading bar is February 15, the merger closing date.
+[[notices]]
+security_id = "123962" # PCSA1
+kind = "merger_election"
+published_at = 2005-02-07
+last_exchange_session = 2005-02-15
+source = "https://www.sec.gov/Archives/edgar/data/1086844/000095013605000628/file001.htm"
+exchange_session_source = "https://www.sec.gov/Archives/edgar/data/1120102/000095017205000536/alamosa99-1.htm"
+
+# International Steel Group shareholders approved the Mittal merger April 12.
+[[notices]]
+security_id = "116362" # ISG1
+kind = "merger_election"
+published_at = 2005-04-12
+last_exchange_session = 2005-04-15
+source = "https://www.sec.gov/Archives/edgar/data/1041989/000095012305004397/y07776exv99w1w1.htm"
+exchange_session_source = "https://www.sec.gov/Archives/edgar/data/1041989/000095012305004636/y07776bbe425.htm"
+
+# Unocal's July 22 revised election materials were publicly filed by July 25.
+# August 10 is the final priced NYSE session; suspension was reported August 11.
+[[notices]]
+security_id = "120842" # UCL1
+kind = "merger_election"
+published_at = 2005-07-25
+last_exchange_session = 2005-08-10
+source = "https://www.sec.gov/Archives/edgar/data/716039/000095012305008878/y11058d2defa14a.htm"
+exchange_session_source = "https://www.sec.gov/files/divisions/corpfin/cf-noaction/unocal102105-incoming.pdf#page=2"
+
+# Manpower published COMSYS's exchange rate and offer deadline after the March 31 close.
+# Nasdaq trading ended after the April 5 close.
+[[notices]]
+security_id = "186569" # CITP
+kind = "merger_election"
+published_at = 2010-03-31T21:34:00-04:00
+last_exchange_session = 2010-04-05
+source = "https://investor.manpowergroup.com/news-releases/news-release-details/manpower-inc-announces-exchange-rate-acquisition-comsys-it"
+exchange_session_source = "https://www.sec.gov/Archives/edgar/data/948850/000119312510076931/dsctota.htm"
+
+# Noble and Clayton Williams announced the election deadline on April 12.
+# CWEI traded through the April 24 close.
+[[notices]]
+security_id = "197884" # CWEI
+kind = "merger_election"
+published_at = 2017-04-12
+last_exchange_session = 2017-04-24
+source = "https://www.sec.gov/Archives/edgar/data/880115/000110465917023107/a17-11121_2ex99d1.htm"
+exchange_session_source = "https://www.sec.gov/Archives/edgar/data/880115/000156761917000784/s001662x4_8k.htm"
+
+# AV Homes shareholders approved the Taylor Morrison merger September 26.
+[[notices]]
+security_id = "199694" # AVHI1
+kind = "merger_election"
+published_at = 2018-09-26
+last_exchange_session = 2018-10-01
+source = "https://www.sec.gov/Archives/edgar/data/39677/000119312518284632/d600857dex991.htm"
+exchange_session_source = "https://www.sec.gov/Archives/edgar/data/39677/000119312518291002/d630320d8k.htm"
+
+# Enfusion and Clearwater published the election deadline and expected closing date.
+[[notices]]
+security_id = "636478" # ENFN
+kind = "merger_election"
+published_at = 2025-04-02
+last_exchange_session = 2025-04-17
+source = "https://www.sec.gov/Archives/edgar/data/1868912/000110465925031194/tm2511071d1_ex99-1.htm"
+exchange_session_source = "https://www.sec.gov/Archives/edgar/data/1868912/000110465925036869/tm2512751d1_8k.htm"
+
+[[notices]]
+security_id = "119308" # PARAA
+kind = "merger_election"
+published_at = 2025-07-25
+last_exchange_session = 2025-08-06
+source = "https://www.sec.gov/Archives/edgar/data/813828/000119312525165497/d51931dex992.htm"
+exchange_session_source = "https://www.nasdaqtrader.com/TraderNews.aspx?id=ECA2025-414"
+
+[[notices]]
+security_id = "198707" # OPOF
+kind = "merger_election"
+published_at = 2025-08-14
+last_exchange_session = 2025-08-29
+source = "https://www.sec.gov/Archives/edgar/data/740971/000110465925078975/tm2523550d1_ex99-1.htm"
+exchange_session_source = "https://www.sec.gov/Archives/edgar/data/740971/000110465925086430/tm2524816d1_8k.htm"
+
+[[notices]]
+security_id = "196711" # BRKL1
+kind = "merger_election"
+published_at = 2025-08-25
+last_exchange_session = 2025-08-29
+source = "https://www.sec.gov/Archives/edgar/data/1049782/000117184325005578/exh_991.htm"
+exchange_session_source = "https://www.sec.gov/Archives/edgar/data/1108134/000110465925086043/tm2524397d1_8k.htm"
+
+[[notices]]
+security_id = "198109" # FL
+kind = "merger_election"
+published_at = 2025-08-26
+last_exchange_session = 2025-09-05
+source = "https://www.sec.gov/Archives/edgar/data/850209/000110465925082807/tm2524323d1_ex99-1.htm"
+exchange_session_source = "https://www.sec.gov/Archives/edgar/data/850209/000110465925088056/tm2525487d1_8k.htm"
+
+[[notices]]
+security_id = "636487" # ARIS2
+kind = "merger_election"
+published_at = 2025-09-29
+last_exchange_session = 2025-10-14
+source = "https://www.sec.gov/Archives/edgar/data/1865187/000119312525221878/d73380d425.htm"
+exchange_session_source = "https://www.sec.gov/Archives/edgar/data/1865187/000119312525240243/d918586d8k.htm"
+
+[[notices]]
+security_id = "641770" # ZK
+kind = "merger_election"
+published_at = 2025-11-21
+last_exchange_session = 2025-12-19
+source = "https://www.sec.gov/Archives/edgar/data/1954042/000110465925114721/tm2531845d1_ex99-1.htm"
+exchange_session_source = "https://www.sec.gov/Archives/edgar/data/876661/000087666125001004/ruleprovisionnotice.htm"
+
+[[notices]]
+security_id = "198563" # CLDB
+kind = "merger_election"
+published_at = 2021-10-01
+last_exchange_session = 2021-10-29
+source = "https://ir.farmersbankgroup.com/news-market-data/press-releases/news-details/2021/Farmers-National-Banc-Corp.-and-Cortland-Bancorp-Announce-Election-Deadline-of-October-25-2021/default.aspx"
+exchange_session_source = "https://www.sec.gov/Archives/edgar/data/709337/000119312521315409/d211545dex991.htm"
+
+[[notices]]
+security_id = "187870" # ICBK
+kind = "merger_election"
+published_at = 2021-11-05
+last_exchange_session = 2021-12-03
+source = "https://www.sec.gov/Archives/edgar/data/1470205/000156459021054850/icbk-10q_20210930.htm"
+exchange_session_source = "https://www.nasdaqtrader.com/TraderNews.aspx?id=ECA2021-269"
+
+[[notices]]
+security_id = "187669" # SDPI
+kind = "merger_election"
+published_at = 2024-07-25
+last_exchange_session = 2024-07-31
+source = "https://www.sec.gov/Archives/edgar/data/1884516/000119312524184260/d840415dex991.htm"
+exchange_session_source = "https://www.sec.gov/Archives/edgar/data/1884516/000119312524194343/d858008d8k.htm"

@@ -1,0 +1,16 @@
+[download]
+provider = "sharadar_direct"
+history = "full"
+# Metadata first, followed by prices, financials and supporting tables.
+# No active-only, ticker, date or dimension filters are applied.
+tables = [
+  "descriptions", "tickers", "actions", "stocks", "fundamentals",
+  "daily", "events", "sp500", "funds", "metrics",
+]
+timeout_seconds = 60
+attempts = 4
+retry_delay_seconds = 2
+chunk_bytes = 1048576
+
+# Optional Bundle investor tables, selectable with --tables:
+# insiders, holdings, holdings_ticker, holdings_investor

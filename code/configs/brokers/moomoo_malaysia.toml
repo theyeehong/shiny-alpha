@@ -1,0 +1,23 @@
+[fees]
+commission_rate = 0.0003
+platform_usd = 0.99
+settlement_per_share = 0.003
+settlement_notional_cap = 0.01
+sec_sell_rate = 0.0000206
+taf_sell_per_share = 0.000195
+taf_max_usd = 9.79
+cat_per_share = 0.000003
+usd_myr = 4.50
+stamp_myr_per_1000 = 1
+stamp_cap_myr = 1000
+sst_rate = 0.08
+
+[assumptions]
+profile = "Current-schedule scenario, not historical fee reconstruction"
+checked_date = "2026-11-18"
+source = "https://www.moomoo.com/my/support/topic9_136?from_platform=4&lang=en-us&platform_langArea=my"
+fx = "4.50 MYR/USD is an explicit sensitivity assumption, not a current or historical FX quotation."
+sst = "8% on commission plus platform is an explicit scenario assumption; reconcile tax base/rate with actual statements."
+rounding = "Commission rounds upward to cents. Other per-trade charges round upward to cents; settlement remains bounded by its notional cap, possibly below a cent. CAT rounds half-up. Verify against statements."
+fills = "One fill per order; exchange, clearing and stamp charges apply once to that simulated fill."
+excluded = "No promotions, ADR custody charges, cash interest, reorganization fees or historical rate changes. NMS CAT rate is applied uniformly. Baseline selects Domestic Common Stock categories."

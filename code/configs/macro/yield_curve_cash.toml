@@ -1,0 +1,5 @@
+[cash]
+# Probabilities at or above these cutoffs enter the next risk band.
+probability_cutoffs = [0.15, 0.30]
+# Portfolio cash targets in low, elevated and high risk.
+cash_targets = [0.02, 0.15, 0.30]

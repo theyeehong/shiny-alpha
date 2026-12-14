@@ -1,0 +1,4 @@
+[cash]
+window_months = 120
+percentiles = [0.80, 0.95]
+cash_targets = [0.02, 0.15, 0.30]

@@ -1,0 +1,4 @@
+[macro]
+# Percentile of each series' prior window, compared against its latest published value.
+macro_percentile = 0.75
+macro_window_months = 120

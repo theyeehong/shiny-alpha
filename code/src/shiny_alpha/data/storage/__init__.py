@@ -1,0 +1,1 @@
+"""Parquet datasets and portable DuckDB catalogs."""

@@ -1,0 +1,1 @@
+"""Synthetic Parquet/catalog tests; require the research extra."""

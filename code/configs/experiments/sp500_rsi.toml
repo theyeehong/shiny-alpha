@@ -1,0 +1,24 @@
+[backtest]
+strategy = "rsi"
+rsi_period = 14
+rsi_entry = 30
+rsi_exit = 50
+rsi_trend_sessions = 200
+start = 2000-01-01
+end = 2025-12-31
+universe = "sp500"
+allocation = "equal_weight"
+initial_capital = 5000
+entry_budget = 1000
+benchmark = "SPY"
+rebalance = "daily"
+holdings = 5
+max_weight = 0.20
+cash_reserve = 0.02
+min_price = 5
+liquidity_sessions = 20
+min_average_dollar_volume = 5000000
+category_terms = ["Domestic Common Stock"]
+slippage_bps = 10
+dividend_withholding = 0.30
+fee_config = "configs/brokers/moomoo_malaysia.toml"
